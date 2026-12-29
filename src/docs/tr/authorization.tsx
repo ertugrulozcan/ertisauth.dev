@@ -291,7 +291,7 @@ export default function Authorization() {
 					],
 					[
 						<div className="flex flex-wrap gap-x-2 gap-y-1.5">
-							<code>GET /users/verify-reset-token</code>, <code>GET /users/check-password</code>
+							<code>GET /users/verify-reset-token</code>, <code>POST /users/check-password</code>, <code>GET /users/check-password</code> (kullanımdan kalkıyor)
 						</div>, 
 						<code>users.read</code>
 					],

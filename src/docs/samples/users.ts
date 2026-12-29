@@ -78,8 +78,11 @@ Content-Type: application/json
 
 { "password": "<new password>" }`
 
-export const checkPassword = `GET /memberships/{membershipId}/users/check-password?password=<password>
-Authorization: Bearer <access_token>`
+export const checkPassword = `POST /memberships/{membershipId}/users/check-password
+Authorization: Bearer <access_token>
+Content-Type: application/json
+
+{ "password": "<password>" }`
 
 export const activate = `GET /memberships/{membershipId}/users/{id}/activate`
 

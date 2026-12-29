@@ -52,7 +52,8 @@ export default function Users() {
 					[<code>DELETE</code>, <code>{"/users/{id}"}</code>, "Delete a user", <code>{"users.delete.{id}"}</code>],
 					[<code>DELETE</code>, <code>/users</code>, "Delete several users", <code>users.delete</code>],
 					[<code>PUT</code>, <code>{"/users/{id}/change-password"}</code>, "Change a password", <code>{"users.update.{id}"}</code>],
-					[<code>GET</code>, <code>/users/check-password?password=</code>, "Check the caller's own password", <code>users.read</code>],
+					[<code>POST</code>, <code>/users/check-password</code>, "Check the caller's own password", <code>users.read</code>],
+					[<code>GET</code>, <code>/users/check-password?password=</code>, <>Deprecated, use the <code>POST</code> endpoint</>, <code>users.read</code>],
 					[<code>GET</code>, <code>{"/users/{id}/activate"}</code>, "Activate a user", <code>{"users.update.{id}"}</code>],
 					[<code>GET</code>, <code>{"/users/{id}/freeze"}</code>, "Freeze a user", <code>{"users.update.{id}"}</code>],
 					[<code>GET</code>, <code>/users/activation?uat=</code>, "Activate with an activation token", <code>users.update</code>],
@@ -189,10 +190,10 @@ export default function Users() {
 			</p>
 			<Code language="http" code={samples.checkPassword} />
 			<p>
-				Answers <code>200 OK</code> when it matches and <code>401</code> when it does not.
+				Answers <code>200 OK</code> when it matches, <code>401</code> when it does not and <code>400 PasswordRequired</code> when the password is empty or missing. It needs only <code>users.read</code>, although it is a <code>POST</code>.
 			</p>
-			<Callout>
-				the password is sent in the query string, which proxies and servers may write to their access logs. Make sure your infrastructure doesn&apos;t log query strings for this route.
+			<Callout type="warning">
+				<code>{"GET /users/check-password?password=<password>"}</code> is deprecated: it still works but will be removed. It sends the password in the query string, which proxies and servers may write to their access logs. Until your clients have moved to the <code>POST</code> endpoint, make sure your infrastructure doesn&apos;t log query strings for this route.
 			</Callout>
 
 			<H3 id="activate-a-user">

@@ -212,7 +212,7 @@ export default function Operations() {
 					İstemcileriniz yalnızca bilinen origin&apos;lerdeyse CORS&apos;u gateway&apos;inizde kısıtlayın (ErtisAuth her origin&apos;e izin verir).
 				</li>
 				<li>
-					<code>/users/check-password</code> isteklerinin query string&apos;lerini loglamayın (parola taşır).
+					İstemcileri <code>POST /users/check-password</code>&apos;e geçirin. O zamana kadar, kullanımdan kalkan <code>GET /users/check-password</code> isteklerinin query string&apos;lerini loglamayın (parola taşır).
 				</li>
 				<li>
 					<code>/metrics</code>&apos;i internete kapatın.

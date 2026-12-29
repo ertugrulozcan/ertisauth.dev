@@ -210,7 +210,7 @@ export default function Authorization() {
 				rows={[
 					[<><code>GET /users/activation</code>, <code>POST /users/reset-password</code>, <code>POST /users/set-password</code></>, <code>users.update</code>],
 					[<code>POST /users/resend-activation-mail</code>, <code>users.create</code>],
-					[<><code>GET /users/verify-reset-token</code>, <code>GET /users/check-password</code></>, <code>users.read</code>],
+					[<><code>GET /users/verify-reset-token</code>, <code>POST /users/check-password</code>, <code>GET /users/check-password</code> (deprecated)</>, <code>users.read</code>],
 					[<code>GET /users/{"{id}"}/generate-otp</code>, <code>otp.create</code>],
 					[<><code>POST /codes</code>, <code>GET /codes/{"{user_code}"}</code>, <code>POST /codes/{"{user_code}"}/approve</code>, <code>POST /codes/{"{user_code}"}/deny</code></>, <code>tokens.create</code>],
 				]} />

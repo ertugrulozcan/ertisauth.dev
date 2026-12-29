@@ -52,7 +52,8 @@ export default function Users() {
 					[<code>DELETE</code>, <code>{"/users/{id}"}</code>, "Kullanıcı silme", <code>{"users.delete.{id}"}</code>],
 					[<code>DELETE</code>, <code>/users</code>, "Birden fazla kullanıcı silme", <code>users.delete</code>],
 					[<code>PUT</code>, <code>{"/users/{id}/change-password"}</code>, "Parola değiştirme", <code>{"users.update.{id}"}</code>],
-					[<code>GET</code>, <code>/users/check-password?password=</code>, "Çağıranın kendi parolasını kontrol etme", <code>users.read</code>],
+					[<code>POST</code>, <code>/users/check-password</code>, "Çağıranın kendi parolasını kontrol etme", <code>users.read</code>],
+					[<code>GET</code>, <code>/users/check-password?password=</code>, <>Kullanımdan kalkıyor, <code>POST</code> endpoint&apos;ini kullanın</>, <code>users.read</code>],
 					[<code>GET</code>, <code>{"/users/{id}/activate"}</code>, "Kullanıcıyı etkinleştirme", <code>{"users.update.{id}"}</code>],
 					[<code>GET</code>, <code>{"/users/{id}/freeze"}</code>, "Kullanıcıyı dondurma", <code>{"users.update.{id}"}</code>],
 					[<code>GET</code>, <code>/users/activation?uat=</code>, "Aktivasyon token'ıyla etkinleştirme", <code>users.update</code>],
@@ -189,10 +190,10 @@ export default function Users() {
 			</p>
 			<Code language="http" code={samples.checkPassword} />
 			<p>
-				Eşleşirse <code>200 OK</code>, eşleşmezse <code>401</code> döner.
+				Eşleşirse <code>200 OK</code>, eşleşmezse <code>401</code>, parola boşsa ya da gönderilmediyse <code>400 PasswordRequired</code> döner. <code>POST</code> olmasına rağmen yalnızca <code>users.read</code> yetkisi gerektirir.
 			</p>
-			<Callout>
-				parola query string&apos;de gönderilir; proxy&apos;ler ve sunucular bunu erişim log&apos;larına yazabilir. Altyapınızın bu route için query string&apos;leri loglamadığından emin olun.
+			<Callout type="warning">
+				<code>{"GET /users/check-password?password=<password>"}</code> kullanımdan kalkıyor: hâlâ çalışır ama kaldırılacaktır. Parolayı query string&apos;de gönderir; proxy&apos;ler ve sunucular bunu erişim log&apos;larına yazabilir. İstemcileriniz <code>POST</code> endpoint&apos;ine geçene kadar altyapınızın bu route için query string&apos;leri loglamadığından emin olun.
 			</Callout>
 
 			<H3 id="activate-a-user">

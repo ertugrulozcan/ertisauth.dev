@@ -212,7 +212,7 @@ export default function Operations() {
 					Restrict CORS at your gateway if your clients are only on known origins (ErtisAuth allows any origin).
 				</li>
 				<li>
-					Don&apos;t log query strings of <code>/users/check-password</code> (it carries a password).
+					Move clients to <code>POST /users/check-password</code>. Until then, don&apos;t log query strings of the deprecated <code>GET /users/check-password</code> (it carries a password).
 				</li>
 				<li>
 					Block <code>/metrics</code> from the internet.
